@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR_API_HOST/api',
+  apiUrl: 'https://pedeai-api-1voj.onrender.com/api',
 };
