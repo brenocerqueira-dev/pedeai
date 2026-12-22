@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="66" y1="0" x2="1158" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2FBF6"/>
+      <stop offset="1" stop-color="#D6F2E2"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="801" y1="130" x2="1057" y2="482" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#F6FCF8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1200v630H0z"/>
+  <circle cx="1060" cy="86" r="104" fill="#BDEBD1" fill-opacity=".7"/>
+  <circle cx="1118" cy="545" r="165" fill="#B4E7CA" fill-opacity=".45"/>
+  <rect x="780" y="125" width="310" height="380" rx="30" fill="url(#panel)" stroke="#D8EDE0" stroke-width="2"/>
+  <rect x="812" y="162" width="126" height="26" rx="13" fill="#E7F5EC"/>
+  <circle cx="828" cy="175" r="5" fill="#0B7755"/>
+  <path d="M843 174h79" stroke="#74A58B" stroke-linecap="round" stroke-width="5"/>
+  <path d="M812 218h246" stroke="#E6EFE9" stroke-width="2"/>
+  <circle cx="853" cy="281" r="33" fill="#DDF3E6"/>
+  <path d="M836 277h34l-3 34h-28z" fill="#0B7755"/>
+  <path d="M843 278v-5a10 10 0 0 1 20 0v5" stroke="#0B7755" stroke-linecap="round" stroke-width="4"/>
+  <rect x="902" y="258" width="140" height="9" rx="4.5" fill="#80C49A"/>
+  <rect x="902" y="278" width="104" height="7" rx="3.5" fill="#D3E7D9"/>
+  <rect x="902" y="298" width="80" height="22" rx="11" fill="#E6F5EC"/>
+  <path d="M935 353h28m-14-14v28" stroke="#27A976" stroke-linecap="round" stroke-width="3"/>
+  <circle cx="853" cy="420" r="33" fill="#F2E8D7"/>
+  <path d="M836 416h34l-3 34h-28z" fill="#C99C5F"/>
+  <path d="M843 417v-5a10 10 0 0 1 20 0v5" stroke="#C99C5F" stroke-linecap="round" stroke-width="4"/>
+  <rect x="902" y="397" width="140" height="9" rx="4.5" fill="#D4BE9B"/>
+  <rect x="902" y="417" width="104" height="7" rx="3.5" fill="#EAE0D1"/>
+  <path d="M79 100h48l-4 45H83z" fill="#0B7755"/>
+  <path d="M91 101v-7a12 12 0 0 1 24 0v7" stroke="#0B7755" stroke-linecap="round" stroke-width="5"/>
+  <path d="M97 112h18c6 0 9 4 9 9s-3 9-9 9h-8v10H97z" fill="#fff"/>
+  <text x="151" y="139" fill="#153F32" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" letter-spacing="-1">PedeAí</text>
+  <text x="76" y="262" fill="#0C3B2E" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">Você pede.</text>
+  <text x="76" y="344" fill="#0C3B2E" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-3">A gente conecta.</text>
+  <text x="80" y="405" fill="#526E60" font-family="Arial, Helvetica, sans-serif" font-size="24">Compre. Venda. Conecte-se.</text>
+</svg>

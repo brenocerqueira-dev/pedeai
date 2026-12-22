@@ -1,0 +1,22 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+PedeAi.Api/appsettings.Development.json
+PedeAi.Api/wwwroot/uploads/*
+!PedeAi.Api/wwwroot/uploads/.gitkeep
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+.env
+.env.*
+pedeai-web/logos-originais/
+
+# Editor and operating-system files
+.idea/
+.DS_Store
+Thumbs.db

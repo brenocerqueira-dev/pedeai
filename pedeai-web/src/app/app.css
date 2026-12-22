@@ -1,0 +1,181 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-inner {
+  display: flex;
+  width: min(1200px, calc(100% - 48px));
+  min-height: 76px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand picture,
+.brand-logo {
+  display: block;
+  width: 166px;
+  height: 36px;
+}
+
+.main-nav,
+.account-nav {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+}
+
+.main-nav a,
+.login-link {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-nav a:hover,
+.main-nav a.active,
+.login-link:hover {
+  color: var(--green);
+}
+
+.account-nav {
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.account-name {
+  max-width: 120px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-toggle, .settings-shortcut {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 17px;
+  text-decoration: none;
+}
+.theme-toggle:hover, .settings-shortcut:hover { border-color: var(--green); color: var(--green); }
+.nav-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.sun-icon { -webkit-mask-image: url('/icons/sun.svg'); mask-image: url('/icons/sun.svg'); }
+.moon-icon { -webkit-mask-image: url('/icons/moon.svg'); mask-image: url('/icons/moon.svg'); }
+.settings-icon { -webkit-mask-image: url('/icons/settings.svg'); mask-image: url('/icons/settings.svg'); }
+.nav-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.notification-nav { position: relative; }
+.notification-badge {
+  position: absolute;
+  top: -9px;
+  right: -13px;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #dc594c;
+  color: #fff;
+  font-size: 9px;
+  place-items: center;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 48px));
+  flex: 1;
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+@media (max-width: 970px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    padding: 14px 0;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+}
+
+@media (max-width: 580px) {
+  .topbar-inner,
+  .page-shell {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .topbar-inner {
+    justify-content: space-between;
+  }
+
+  .main-nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 8px 0 3px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .main-nav::-webkit-scrollbar { display: none; }
+
+  .account-nav {
+    gap: 8px;
+  }
+
+  .page-shell {
+    padding: 32px 0 52px;
+  }
+
+  .brand picture,
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+}

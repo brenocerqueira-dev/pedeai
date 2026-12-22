@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PedeAi.Api.Tests/PedeAi.Api.Tests.csproj" />
+  <Project Path="PedeAi.Api/PedeAi.Api.csproj" />
+</Solution>

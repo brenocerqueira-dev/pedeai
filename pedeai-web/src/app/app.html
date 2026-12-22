@@ -1,0 +1,53 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" routerLink="/" aria-label="PedeAí início">
+      <picture>
+        <source
+          media="(max-width: 580px)"
+          [srcset]="theme.darkMode() ? '/brand/pedeai-symbol-dark.svg' : '/brand/pedeai-symbol-light.svg'"
+        />
+        <img
+          class="brand-logo"
+          [src]="theme.darkMode() ? '/brand/pedeai-horizontal-dark.svg' : '/brand/pedeai-horizontal-light.svg'"
+          alt="PedeAí"
+          width="166"
+          height="36"
+        />
+      </picture>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a routerLink="/pedidos" routerLinkActive="active">Pedidos</a>
+      <a routerLink="/anuncios" routerLinkActive="active">Anúncios</a>
+      <a routerLink="/pedidos/novo" routerLinkActive="active">Criar Pedido</a>
+      <a routerLink="/anuncios/novo" routerLinkActive="active">Criar Anúncio</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/minha-area" routerLinkActive="active">Minha Área</a>
+        <a class="notification-nav" routerLink="/notificacoes" routerLinkActive="active">
+          Notificações
+          @if (notificacoes.unreadCount(); as unread) { @if (unread > 0) { <span class="notification-badge">{{ unread }}</span> } }
+        </a>
+      }
+    </nav>
+    <div class="account-nav">
+      <button class="theme-toggle" type="button" (click)="theme.toggle()" [attr.aria-label]="theme.darkMode() ? 'Ativar tema claro' : 'Ativar tema escuro'">
+        <span class="nav-icon" [class.sun-icon]="theme.darkMode()" [class.moon-icon]="!theme.darkMode()" aria-hidden="true"></span>
+      </button>
+      @if (auth.getCurrentUser(); as user) {
+        <a class="settings-shortcut" routerLink="/configuracoes" aria-label="Configurações" title="Configurações">
+          <span class="nav-icon settings-icon" aria-hidden="true"></span>
+        </a>
+        @if (user.fotoUrl) { <img class="nav-avatar" [src]="user.fotoUrl" alt="Foto de perfil" /> }
+        <span class="account-name">{{ user.nome }}</span>
+        <button class="button button-quiet button-small" type="button" (click)="sair()">Sair</button>
+      } @else {
+        <a class="login-link" routerLink="/login">Entrar</a>
+        <a class="button button-primary button-small" routerLink="/cadastro">Criar conta</a>
+      }
+    </div>
+  </div>
+</header>
+<main class="page-shell">
+  <router-outlet />
+</main>
+<app-footer />
+<app-toast-container />
