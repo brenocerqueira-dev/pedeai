@@ -135,7 +135,7 @@
   line-height: 1.6;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .footer {
     padding: 34px 20px 0;
   }

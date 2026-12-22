@@ -15,14 +15,24 @@
         />
       </picture>
     </a>
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a routerLink="/pedidos" routerLinkActive="active">Pedidos</a>
-      <a routerLink="/anuncios" routerLinkActive="active">Anúncios</a>
-      <a routerLink="/pedidos/novo" routerLinkActive="active">Criar Pedido</a>
-      <a routerLink="/anuncios/novo" routerLinkActive="active">Criar Anúncio</a>
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
+      aria-controls="primary-navigation"
+      (click)="toggleMenu()"
+    >
+      <span class="menu-toggle-icon" aria-hidden="true">{{ menuOpen() ? '×' : '☰' }}</span>
+    </button>
+    <nav id="primary-navigation" class="main-nav" [class.mobile-open]="menuOpen()" aria-label="Navegação principal">
+      <a routerLink="/pedidos" routerLinkActive="active" (click)="closeMenu()">Pedidos</a>
+      <a routerLink="/anuncios" routerLinkActive="active" (click)="closeMenu()">Anúncios</a>
+      <a routerLink="/pedidos/novo" routerLinkActive="active" (click)="closeMenu()">Criar Pedido</a>
+      <a routerLink="/anuncios/novo" routerLinkActive="active" (click)="closeMenu()">Criar Anúncio</a>
       @if (auth.isAuthenticated()) {
-        <a routerLink="/minha-area" routerLinkActive="active">Minha Área</a>
-        <a class="notification-nav" routerLink="/notificacoes" routerLinkActive="active">
+        <a routerLink="/minha-area" routerLinkActive="active" (click)="closeMenu()">Minha Área</a>
+        <a class="notification-nav" routerLink="/notificacoes" routerLinkActive="active" (click)="closeMenu()">
           Notificações
           @if (notificacoes.unreadCount(); as unread) { @if (unread > 0) { <span class="notification-badge">{{ unread }}</span> } }
         </a>
@@ -33,15 +43,15 @@
         <span class="nav-icon" [class.sun-icon]="theme.darkMode()" [class.moon-icon]="!theme.darkMode()" aria-hidden="true"></span>
       </button>
       @if (auth.getCurrentUser(); as user) {
-        <a class="settings-shortcut" routerLink="/configuracoes" aria-label="Configurações" title="Configurações">
+        <a class="settings-shortcut" routerLink="/configuracoes" aria-label="Configurações" title="Configurações" (click)="closeMenu()">
           <span class="nav-icon settings-icon" aria-hidden="true"></span>
         </a>
         @if (user.fotoUrl) { <img class="nav-avatar" [src]="user.fotoUrl" alt="Foto de perfil" /> }
         <span class="account-name">{{ user.nome }}</span>
         <button class="button button-quiet button-small" type="button" (click)="sair()">Sair</button>
       } @else {
-        <a class="login-link" routerLink="/login">Entrar</a>
-        <a class="button button-primary button-small" routerLink="/cadastro">Criar conta</a>
+        <a class="login-link" routerLink="/login" (click)="closeMenu()">Entrar</a>
+        <a class="button button-primary button-small" routerLink="/cadastro" (click)="closeMenu()">Criar conta</a>
       }
     </div>
   </div>
